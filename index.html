@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DecodeLabs — Responsive Web Layout | Project 2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── NAVBAR ─────────────────────────────────────────────────── -->
+  <header class="navbar" role="banner">
+    <a class="nav-logo" href="#" aria-label="DecodeLabs Home">
+      <span class="logo-decode">Decode</span><span class="logo-labs">Labs</span>
+    </a>
+
+    <!-- Desktop nav -->
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#welcome">Welcome</a>
+      <a href="#concepts">Concepts</a>
+      <a href="#strategy">Strategy</a>
+      <a href="#code">Code</a>
+      <a href="#checklist">Checklist</a>
+    </nav>
+
+    <a class="btn-nav-cta" href="#checklist">Get Started</a>
+
+    <!-- Hamburger button (mobile) -->
+    <button class="hamburger" id="hamburgerBtn" aria-label="Open navigation" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <!-- Mobile Slide-in Menu -->
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation" aria-hidden="true">
+    <a href="#welcome"   class="mobile-link">Welcome</a>
+    <a href="#concepts"  class="mobile-link">Concepts</a>
+    <a href="#strategy"  class="mobile-link">Strategy</a>
+    <a href="#code"      class="mobile-link">Code</a>
+    <a href="#checklist" class="mobile-link">Checklist</a>
+    <a href="#checklist" class="mobile-cta-btn">Get Started →</a>
+  </nav>
+  <div class="overlay" id="overlay" aria-hidden="true"></div>
+
+  <!-- ── HERO ───────────────────────────────────────────────────── -->
+  <section class="hero" id="welcome" aria-label="Hero section">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="hero-badges">
+        <span class="badge badge-blue">🚀 Project 2</span>
+        <span class="badge badge-teal">Batch 2026</span>
+        <span class="badge badge-green">DecodeLabs</span>
+      </div>
+      <h1 class="hero-heading">
+        The Art of<br /><em class="gradient-text">Fluidity</em>
+      </h1>
+      <p class="hero-sub">
+        Step into the role of a Frontend Developer at DecodeLabs. Master CSS Media Queries to make your design gracefully transition from desktop monitors to mobile screens.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#concepts">Explore Concepts</a>
+        <a class="btn-outline" href="#checklist">View Checklist →</a>
+      </div>
+
+      <!-- Animated water metaphor visual -->
+      <div class="water-bar" aria-hidden="true">
+        <div class="water-device water-mobile">
+          <div class="device-screen"><div class="water-fill"></div></div>
+          <span>320px</span>
+        </div>
+        <div class="water-flow">≈≈≈</div>
+        <div class="water-device water-tablet">
+          <div class="device-screen"><div class="water-fill"></div></div>
+          <span>768px</span>
+        </div>
+        <div class="water-flow">≈≈≈</div>
+        <div class="water-device water-desktop">
+          <div class="device-screen"><div class="water-fill"></div></div>
+          <span>1200px</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SCROLLING MARQUEE ───────────────────────────────────────── -->
+  <div class="marquee-wrap" aria-hidden="true">
+    <div class="marquee-track">
+      <span class="m-item">@media (min-width: 768px) { }</span>
+      <span class="m-dot"></span>
+      <span class="m-item">display: grid</span>
+      <span class="m-dot"></span>
+      <span class="m-item">clamp(1rem, 2.5vw, 2rem)</span>
+      <span class="m-dot"></span>
+      <span class="m-item">flex-direction: column</span>
+      <span class="m-dot"></span>
+      <span class="m-item">width=device-width</span>
+      <span class="m-dot"></span>
+      <span class="m-item">grid-template-columns: repeat(auto-fit, minmax(250px,1fr))</span>
+      <span class="m-dot"></span>
+      <span class="m-item">Mobile-First Strategy</span>
+      <span class="m-dot"></span>
+      <span class="m-item">popover API · No JS Required</span>
+      <span class="m-dot"></span>
+      <!-- duplicate for seamless loop -->
+      <span class="m-item">@media (min-width: 768px) { }</span>
+      <span class="m-dot"></span>
+      <span class="m-item">display: grid</span>
+      <span class="m-dot"></span>
+      <span class="m-item">clamp(1rem, 2.5vw, 2rem)</span>
+      <span class="m-dot"></span>
+      <span class="m-item">flex-direction: column</span>
+      <span class="m-dot"></span>
+      <span class="m-item">width=device-width</span>
+      <span class="m-dot"></span>
+      <span class="m-item">grid-template-columns: repeat(auto-fit, minmax(250px,1fr))</span>
+      <span class="m-dot"></span>
+      <span class="m-item">Mobile-First Strategy</span>
+      <span class="m-dot"></span>
+      <span class="m-item">popover API · No JS Required</span>
+      <span class="m-dot"></span>
+    </div>
+  </div>
+
+  <!-- ── WELCOME / INTRO ─────────────────────────────────────────── -->
+  <section class="sec-wrap" id="concepts">
+    <div class="sec-header">
+      <p class="sec-label">Core Concepts</p>
+      <h2 class="sec-title">Building Blocks of Responsive Design</h2>
+      <p class="sec-desc">
+        Content is like water — put it in a cup, it becomes the cup. Put it in a bottle, it becomes the bottle. Your layouts must flow the same way.
+      </p>
+    </div>
+
+    <!-- Concept Cards Grid -->
+    <div class="concepts-grid">
+      <article class="concept-card" tabindex="0">
+        <div class="card-icon">📐</div>
+        <h3>CSS Media Queries</h3>
+        <p>Conditional rules triggered by viewport width, resolution, or orientation. The foundation of every responsive site.</p>
+        <code class="code-chip">@media (min-width: 768px)</code>
+      </article>
+      <article class="concept-card" tabindex="0">
+        <div class="card-icon">🏗️</div>
+        <h3>CSS Grid</h3>
+        <p>Two-dimensional layout architect. Grid handles the macro page structure — header, sidebar, content area, footer.</p>
+        <code class="code-chip">repeat(auto-fit, minmax(250px, 1fr))</code>
+      </article>
+      <article class="concept-card" tabindex="0">
+        <div class="card-icon">♟️</div>
+        <h3>Flexbox</h3>
+        <p>One-dimensional specialist. Flexbox aligns component internals — nav items, card contents, button groups.</p>
+        <code class="code-chip">display: flex; align-items: center</code>
+      </article>
+      <article class="concept-card" tabindex="0">
+        <div class="card-icon">🔡</div>
+        <h3>Fluid Typography</h3>
+        <p>Font sizes scale smoothly across all viewports. No jarring jumps — just continuous, natural scaling.</p>
+        <code class="code-chip">font-size: clamp(1rem, 2.5vw, 2rem)</code>
+      </article>
+      <article class="concept-card" tabindex="0">
+        <div class="card-icon">☰</div>
+        <h3>Hamburger Navigation</h3>
+        <p>Collapse navigation into a slide-in menu on mobile. Achievable via Popover API with zero JavaScript.</p>
+        <code class="code-chip">popovertarget="nav-menu"</code>
+      </article>
+      <article class="concept-card" tabindex="0">
+        <div class="card-icon">♿</div>
+        <h3>Accessible Touch Targets</h3>
+        <p>All interactive elements must be ≥44×44px. Never restrict zoom — WCAG requires up to 500% magnification.</p>
+        <code class="code-chip">min-height: 44px; min-width: 44px</code>
+      </article>
+    </div>
+  </section>
+
+  <!-- ── ARCHITECTURAL HARMONY ──────────────────────────────────── -->
+  <section class="sec-wrap alt-bg" id="strategy">
+    <div class="sec-header">
+      <p class="sec-label">Architectural Harmony</p>
+      <h2 class="sec-title">Grid + Flexbox: The House & Furniture</h2>
+    </div>
+
+    <!-- Page layout diagram -->
+    <div class="arch-diagram" aria-label="Page layout diagram">
+      <div class="arch-header">HEADER <span class="arch-tag">Grid Row</span></div>
+      <div class="arch-body">
+        <div class="arch-sidebar">SIDEBAR <span class="arch-tag">Grid Col</span></div>
+        <div class="arch-main">
+          <p class="arch-main-label">MAIN BODY <span class="arch-tag">Grid Col</span></p>
+          <div class="arch-cards">
+            <div class="arch-card">
+              <div class="arch-img"></div>
+              <div class="arch-text"></div>
+              <div class="arch-btn">BTN</div>
+            </div>
+            <div class="arch-card">
+              <div class="arch-img"></div>
+              <div class="arch-text"></div>
+              <div class="arch-btn">BTN</div>
+            </div>
+            <div class="arch-card">
+              <div class="arch-img"></div>
+              <div class="arch-text"></div>
+              <div class="arch-btn">BTN</div>
+            </div>
+          </div>
+          <p class="arch-note">Flexbox (The Furniture)</p>
+        </div>
+      </div>
+      <div class="arch-footer">FOOTER <span class="arch-tag">Grid Row</span></div>
+      <p class="arch-caption">Grid for the layout. Flexbox for the components.</p>
+    </div>
+
+    <!-- Mobile-First Pyramid -->
+    <div class="sec-header" style="margin-top: 4rem;">
+      <p class="sec-label">Mobile-First Strategy</p>
+      <h2 class="sec-title">Complexity Increases with Space</h2>
+    </div>
+    <div class="strategy-grid">
+      <div class="strategy-card strategy-mobile">
+        <div class="strategy-layer-bar"></div>
+        <div class="strategy-content">
+          <span class="strategy-tag">Base CSS</span>
+          <h3>📱 Mobile Core</h3>
+          <p>Write all default styles for the smallest screen. Single column, stacked layout, large touch targets.</p>
+          <code class="code-chip">/* no @media wrapper */</code>
+        </div>
+      </div>
+      <div class="strategy-card strategy-tablet">
+        <div class="strategy-layer-bar"></div>
+        <div class="strategy-content">
+          <span class="strategy-tag">Layout Enhancements</span>
+          <h3>💻 Tablet</h3>
+          <p>At 768px+, expand to multi-column grids. Show desktop nav, increase spacing.</p>
+          <code class="code-chip">@media (min-width: 768px)</code>
+        </div>
+      </div>
+      <div class="strategy-card strategy-desktop">
+        <div class="strategy-layer-bar"></div>
+        <div class="strategy-content">
+          <span class="strategy-tag">High-Res Assets</span>
+          <h3>🖥️ Desktop</h3>
+          <p>At 1024px+, enable sidebars, hover effects, and high-resolution visuals.</p>
+          <code class="code-chip">@media (min-width: 1024px)</code>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── BREAKPOINTS ─────────────────────────────────────────────── -->
+  <section class="sec-wrap">
+    <div class="sec-header">
+      <p class="sec-label">Breakpoints are Bridges, Not Fences</p>
+      <h2 class="sec-title">Design for Content Breakage, Not Device Models</h2>
+    </div>
+    <div class="breakpoint-ruler" aria-label="Breakpoint ruler diagram">
+      <div class="bp-track">
+        <div class="bp-zone bp-mobile">
+          <span class="bp-label">Mobile</span>
+          <span class="bp-range">0px – 479px</span>
+        </div>
+        <div class="bp-zone bp-sm">
+          <span class="bp-label">Small</span>
+          <span class="bp-range">480px – 767px</span>
+        </div>
+        <div class="bp-zone bp-md">
+          <span class="bp-label">Tablet</span>
+          <span class="bp-range">768px – 1023px</span>
+        </div>
+        <div class="bp-zone bp-lg">
+          <span class="bp-label">Desktop</span>
+          <span class="bp-range">1024px+</span>
+        </div>
+      </div>
+      <div class="bp-ticks">
+        <span>0px</span>
+        <span>480px</span>
+        <span>768px</span>
+        <span>1024px</span>
+      </div>
+    </div>
+
+    <!-- Fluid Typography Visual -->
+    <div class="typo-demo">
+      <div class="sec-header" style="margin-top:3rem;">
+        <p class="sec-label">Fluid Typography with clamp()</p>
+        <h2 class="sec-title">Smooth Scaling — No Jumps</h2>
+      </div>
+      <div class="typo-compare">
+        <div class="typo-card typo-old">
+          <p class="typo-card-label">❌ Traditional (Stepped)</p>
+          <div class="stepped-bar">
+            <div class="step s1">sm</div>
+            <div class="step s2">md</div>
+            <div class="step s3">lg</div>
+          </div>
+          <code class="code-chip dark-chip">font-size: 14px;<br/>@media{ font-size: 18px; }<br/>@media{ font-size: 24px; }</code>
+        </div>
+        <div class="typo-card typo-new">
+          <p class="typo-card-label">✅ Modern clamp()</p>
+          <div class="fluid-bar">
+            <div class="fluid-line"></div>
+          </div>
+          <code class="code-chip">font-size: clamp(1rem, 2.5vw, 2rem);</code>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CODE SECTION ────────────────────────────────────────────── -->
+  <section class="sec-wrap alt-bg" id="code">
+    <div class="sec-header">
+      <p class="sec-label">The Boilerplate</p>
+      <h2 class="sec-title">Start Every Project Here</h2>
+    </div>
+
+    <div class="code-tabs">
+      <button class="code-tab active" data-tab="html">HTML</button>
+      <button class="code-tab" data-tab="css">CSS</button>
+      <button class="code-tab" data-tab="js">JS</button>
+    </div>
+
+    <div class="code-block" id="tab-html">
+      <div class="code-bar">
+        <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+        <span class="code-filename">index.html</span>
+        <button class="copy-btn" data-copy="html">Copy</button>
+      </div>
+      <pre class="code-body"><span class="t-comment">&lt;!-- 1. Viewport meta — MANDATORY --&gt;</span>
+<span class="t-tag">&lt;meta</span> <span class="t-attr">name</span>=<span class="t-str">"viewport"</span>
+      <span class="t-attr">content</span>=<span class="t-str">"width=device-width, initial-scale=1"</span><span class="t-tag">&gt;</span>
+
+<span class="t-comment">&lt;!-- 2. Semantic structure --&gt;</span>
+<span class="t-tag">&lt;header</span> <span class="t-attr">class</span>=<span class="t-str">"navbar"</span><span class="t-tag">&gt;</span>
+  <span class="t-tag">&lt;a</span> <span class="t-attr">class</span>=<span class="t-str">"logo"</span> <span class="t-attr">href</span>=<span class="t-str">"#"</span><span class="t-tag">&gt;</span>DecodeLabs<span class="t-tag">&lt;/a&gt;</span>
+  <span class="t-tag">&lt;nav</span> <span class="t-attr">class</span>=<span class="t-str">"nav-links"</span><span class="t-tag">&gt;</span>...<span class="t-tag">&lt;/nav&gt;</span>
+  <span class="t-tag">&lt;button</span> <span class="t-attr">class</span>=<span class="t-str">"hamburger"</span> <span class="t-attr">id</span>=<span class="t-str">"menuBtn"</span>
+          <span class="t-attr">aria-label</span>=<span class="t-str">"Open menu"</span><span class="t-tag">&gt;</span>☰<span class="t-tag">&lt;/button&gt;</span>
+<span class="t-tag">&lt;/header&gt;</span>
+
+<span class="t-comment">&lt;!-- 3. Mobile slide-in nav --&gt;</span>
+<span class="t-tag">&lt;nav</span> <span class="t-attr">class</span>=<span class="t-str">"mobile-menu"</span> <span class="t-attr">id</span>=<span class="t-str">"mobileMenu"</span><span class="t-tag">&gt;</span>
+  <span class="t-tag">&lt;a</span> <span class="t-attr">href</span>=<span class="t-str">"#home"</span><span class="t-tag">&gt;</span>Home<span class="t-tag">&lt;/a&gt;</span>
+  <span class="t-tag">&lt;a</span> <span class="t-attr">href</span>=<span class="t-str">"#about"</span><span class="t-tag">&gt;</span>About<span class="t-tag">&lt;/a&gt;</span>
+<span class="t-tag">&lt;/nav&gt;</span>
+<span class="t-tag">&lt;div</span> <span class="t-attr">class</span>=<span class="t-str">"overlay"</span> <span class="t-attr">id</span>=<span class="t-str">"overlay"</span><span class="t-tag">&gt;&lt;/div&gt;</span>
+
+<span class="t-comment">&lt;!-- 4. CSS Grid layout --&gt;</span>
+<span class="t-tag">&lt;main</span> <span class="t-attr">class</span>=<span class="t-str">"page-grid"</span><span class="t-tag">&gt;</span>
+  <span class="t-tag">&lt;aside</span> <span class="t-attr">class</span>=<span class="t-str">"sidebar"</span><span class="t-tag">&gt;</span>...<span class="t-tag">&lt;/aside&gt;</span>
+  <span class="t-tag">&lt;section</span> <span class="t-attr">class</span>=<span class="t-str">"content"</span><span class="t-tag">&gt;</span>...<span class="t-tag">&lt;/section&gt;</span>
+<span class="t-tag">&lt;/main&gt;</span></pre>
+    </div>
+
+    <div class="code-block hidden" id="tab-css">
+      <div class="code-bar">
+        <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+        <span class="code-filename">style.css</span>
+        <button class="copy-btn" data-copy="css">Copy</button>
+      </div>
+      <pre class="code-body"><span class="t-comment">/* ── DESIGN TOKENS ─────────────────────────── */</span>
+<span class="t-selector">:root</span> {
+  <span class="t-prop">--fs-sm</span>: <span class="t-val">clamp(0.85rem, 2vw, 0.95rem)</span>;
+  <span class="t-prop">--fs-base</span>: <span class="t-val">clamp(1rem, 2.5vw, 1.1rem)</span>;
+  <span class="t-prop">--fs-lg</span>: <span class="t-val">clamp(1.25rem, 3vw, 1.5rem)</span>;
+  <span class="t-prop">--fs-2xl</span>: <span class="t-val">clamp(2rem, 5vw, 3rem)</span>;
+  <span class="t-prop">--space-sm</span>: <span class="t-val">1rem</span>;
+  <span class="t-prop">--space-md</span>: <span class="t-val">1.5rem</span>;
+  <span class="t-prop">--space-lg</span>: <span class="t-val">2.5rem</span>;
+}
+
+<span class="t-comment">/* ── MOBILE-FIRST BASE ─────────────────────── */</span>
+<span class="t-selector">.page-grid</span> {
+  <span class="t-prop">display</span>: <span class="t-val">grid</span>;
+  <span class="t-prop">grid-template-columns</span>: <span class="t-val">1fr</span>;
+  <span class="t-prop">gap</span>: <span class="t-val">var(--space-md)</span>;
+}
+
+<span class="t-comment">/* ── TABLET 768px+ ─────────────────────────── */</span>
+<span class="t-at">@media</span> (min-width: <span class="t-num">768px</span>) {
+  <span class="t-selector">.page-grid</span> {
+    <span class="t-prop">grid-template-columns</span>: <span class="t-val">repeat(2, 1fr)</span>;
+  }
+  <span class="t-selector">.hamburger</span> { <span class="t-prop">display</span>: <span class="t-val">none</span>; }
+  <span class="t-selector">.nav-links</span>  { <span class="t-prop">display</span>: <span class="t-val">flex</span>; }
+}
+
+<span class="t-comment">/* ── DESKTOP 1024px+ ───────────────────────── */</span>
+<span class="t-at">@media</span> (min-width: <span class="t-num">1024px</span>) {
+  <span class="t-selector">.page-grid</span> {
+    <span class="t-prop">grid-template-columns</span>: <span class="t-val">250px 1fr</span>;
+  }
+}
+
+<span class="t-comment">/* ── ACCESSIBLE TOUCH TARGETS ──────────────── */</span>
+<span class="t-selector">button, a, [role="button"]</span> {
+  <span class="t-prop">min-height</span>: <span class="t-val">44px</span>;
+  <span class="t-prop">min-width</span>:  <span class="t-val">44px</span>;
+  <span class="t-prop">display</span>: <span class="t-val">inline-flex</span>;
+  <span class="t-prop">align-items</span>: <span class="t-val">center</span>;
+}
+
+<span class="t-comment">/* ── REDUCED MOTION ────────────────────────── */</span>
+<span class="t-at">@media</span> (prefers-reduced-motion: reduce) {
+  <span class="t-selector">*</span> { <span class="t-prop">animation</span>: <span class="t-val">none !important</span>;
+      <span class="t-prop">transition</span>: <span class="t-val">none !important</span>; }
+}</pre>
+    </div>
+
+    <div class="code-block hidden" id="tab-js">
+      <div class="code-bar">
+        <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+        <span class="code-filename">script.js</span>
+        <button class="copy-btn" data-copy="js">Copy</button>
+      </div>
+      <pre class="code-body"><span class="t-comment">// ── HAMBURGER MENU TOGGLE ────────────────────</span>
+<span class="t-key">const</span> btn     = document.getElementById(<span class="t-str">'hamburgerBtn'</span>);
+<span class="t-key">const</span> menu    = document.getElementById(<span class="t-str">'mobileMenu'</span>);
+<span class="t-key">const</span> overlay = document.getElementById(<span class="t-str">'overlay'</span>);
+
+<span class="t-key">function</span> <span class="t-fn">openMenu</span>() {
+  menu.classList.add(<span class="t-str">'open'</span>);
+  overlay.classList.add(<span class="t-str">'show'</span>);
+  btn.setAttribute(<span class="t-str">'aria-expanded'</span>, <span class="t-str">'true'</span>);
+  document.body.style.overflow = <span class="t-str">'hidden'</span>;
+}
+
+<span class="t-key">function</span> <span class="t-fn">closeMenu</span>() {
+  menu.classList.remove(<span class="t-str">'open'</span>);
+  overlay.classList.remove(<span class="t-str">'show'</span>);
+  btn.setAttribute(<span class="t-str">'aria-expanded'</span>, <span class="t-str">'false'</span>);
+  document.body.style.overflow = <span class="t-str">''</span>;
+}
+
+btn.addEventListener(<span class="t-str">'click'</span>, () => {
+  menu.classList.contains(<span class="t-str">'open'</span>)
+    ? <span class="t-fn">closeMenu</span>()
+    : <span class="t-fn">openMenu</span>();
+});
+
+overlay.addEventListener(<span class="t-str">'click'</span>, closeMenu);
+
+<span class="t-comment">// Close on nav link click (mobile UX)</span>
+document.querySelectorAll(<span class="t-str">'.mobile-link'</span>)
+  .forEach(link => link.addEventListener(<span class="t-str">'click'</span>, closeMenu));
+
+<span class="t-comment">// ── CLOSE ON ESC KEY ─────────────────────────</span>
+document.addEventListener(<span class="t-str">'keydown'</span>, e => {
+  <span class="t-key">if</span> (e.key === <span class="t-str">'Escape'</span>) <span class="t-fn">closeMenu</span>();
+});
+
+<span class="t-comment">// ── ACTIVE NAV LINK ──────────────────────────</span>
+<span class="t-key">const</span> sections = document.querySelectorAll(<span class="t-str">'section[id]'</span>);
+<span class="t-key">const</span> navLinks = document.querySelectorAll(<span class="t-str">'.nav-links a'</span>);
+
+<span class="t-key">const</span> observer = <span class="t-key">new</span> IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    <span class="t-key">if</span> (entry.isIntersecting) {
+      navLinks.forEach(a => a.classList.remove(<span class="t-str">'active'</span>));
+      <span class="t-key">const</span> active = document.querySelector(
+        <span class="t-str">`.nav-links a[href="#${entry.target.id}"]`</span>
+      );
+      <span class="t-key">if</span> (active) active.classList.add(<span class="t-str">'active'</span>);
+    }
+  });
+}, { threshold: <span class="t-num">0.4</span> });
+
+sections.forEach(s => observer.observe(s));
+
+<span class="t-comment">// ── CODE TAB SWITCHER ────────────────────────</span>
+document.querySelectorAll(<span class="t-str">'.code-tab'</span>).forEach(tab => {
+  tab.addEventListener(<span class="t-str">'click'</span>, () => {
+    document.querySelectorAll(<span class="t-str">'.code-tab'</span>)
+      .forEach(t => t.classList.remove(<span class="t-str">'active'</span>));
+    document.querySelectorAll(<span class="t-str">'.code-block'</span>)
+      .forEach(b => b.classList.add(<span class="t-str">'hidden'</span>));
+    tab.classList.add(<span class="t-str">'active'</span>);
+    document.getElementById(<span class="t-str">`tab-${tab.dataset.tab}`</span>)
+      .classList.remove(<span class="t-str">'hidden'</span>);
+  });
+});
+
+<span class="t-comment">// ── COPY BUTTON ──────────────────────────────</span>
+document.querySelectorAll(<span class="t-str">'.copy-btn'</span>).forEach(btn => {
+  btn.addEventListener(<span class="t-str">'click'</span>, () => {
+    <span class="t-key">const</span> code = btn.closest(<span class="t-str">'.code-block'</span>)
+                    .querySelector(<span class="t-str">'pre'</span>).innerText;
+    navigator.clipboard.writeText(code).then(() => {
+      btn.textContent = <span class="t-str">'Copied!'</span>;
+      setTimeout(() => btn.textContent = <span class="t-str">'Copy'</span>, <span class="t-num">2000</span>);
+    });
+  });
+});</pre>
+    </div>
+  </section>
+
+  <!-- ── CHECKLIST ───────────────────────────────────────────────── -->
+  <section class="sec-wrap" id="checklist">
+    <div class="sec-header">
+      <p class="sec-label">Implementation Checklist</p>
+      <h2 class="sec-title">Earn Your Badge 🛡️</h2>
+      <p class="sec-desc">Complete all six requirements to unlock Project 3.</p>
+    </div>
+    <div class="checklist-grid">
+      <div class="check-item" id="check-1">
+        <div class="check-box" role="checkbox" aria-checked="false" tabindex="0" aria-label="Viewport meta tag">✓</div>
+        <div class="check-text">
+          <strong>Viewport Meta Tag</strong>
+          <p>Include <code>width=device-width, initial-scale=1</code> in every HTML head section.</p>
+        </div>
+      </div>
+      <div class="check-item" id="check-2">
+        <div class="check-box" role="checkbox" aria-checked="false" tabindex="0" aria-label="Mobile-first CSS">✓</div>
+        <div class="check-text">
+          <strong>Mobile-First Base CSS</strong>
+          <p>Write default styles for mobile. Scale up with <code>min-width</code> media queries.</p>
+        </div>
+      </div>
+      <div class="check-item" id="check-3">
+        <div class="check-box" role="checkbox" aria-checked="false" tabindex="0" aria-label="Grid and flexbox">✓</div>
+        <div class="check-text">
+          <strong>Grid (Macro) + Flexbox (Micro)</strong>
+          <p>CSS Grid for page-level layout. Flexbox for component internals.</p>
+        </div>
+      </div>
+      <div class="check-item" id="check-4">
+        <div class="check-box" role="checkbox" aria-checked="false" tabindex="0" aria-label="Fluid units">✓</div>
+        <div class="check-text">
+          <strong>Fluid Units: %, rem, vw</strong>
+          <p>Avoid fixed <code>px</code> for widths. Use relative units that scale naturally.</p>
+        </div>
+      </div>
+      <div class="check-item" id="check-5">
+        <div class="check-box" role="checkbox" aria-checked="false" tabindex="0" aria-label="Hamburger navigation">✓</div>
+        <div class="check-text">
+          <strong>Hamburger / Popover Navigation</strong>
+          <p>Collapse nav into a mobile menu using JS toggle or the Popover API.</p>
+        </div>
+      </div>
+      <div class="check-item" id="check-6">
+        <div class="check-box" role="checkbox" aria-checked="false" tabindex="0" aria-label="Touch targets">✓</div>
+        <div class="check-text">
+          <strong>Accessible Touch Targets & Zoom</strong>
+          <p>All interactive elements ≥ 44×44px. User zoom allowed up to 500%.</p>
+        </div>
+      </div>
+    </div>
+    <div class="badge-area" id="badgeArea" aria-live="polite">
+      <p class="badge-hint">Click items above to check them off!</p>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ──────────────────────────────────────────────────── -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <span class="logo-decode">Decode</span><span class="logo-labs">Labs</span>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="tel:+918933006408">+91 89330 06408</a>
+        <a href="mailto:decodelabs.tech@gmail.com">decodelabs.tech@gmail.com</a>
+        <a href="https://www.decodelabs.tech" target="_blank" rel="noopener noreferrer">www.decodelabs.tech</a>
+      </nav>
+      <p class="footer-copy">Frontend Development · Project 2 · Batch 2026 · Greater Lucknow, India</p>
+      <p class="footer-copy" style="margin-top:0.25rem; font-size:0.75rem;">
+        "Coding for the device that hasn't been invented yet."
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
