@@ -32,7 +32,7 @@ Build a responsive webpage that works seamlessly across different screen sizes �
 ## 📁 Folder Structure
 
 ```
-DecodeLabs-Project2/
+Task-2/
 ├── index.html      → Page structure & content
 ├── style.css        → All styling, design tokens, media queries
 ├── script.js         → Hamburger menu, tabs, checklist, scroll logic
